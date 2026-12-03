@@ -4,7 +4,7 @@
 
 [**Launch app →**](http://127.0.0.1:8765) · [Run locally](#quickstart) · [Evaluation](docs/evaluation.md) · [Model cards](docs/models.md) · [Deployment](docs/deployment.md)
 
-> The button opens your **local** server after `speedycell serve`. This release is designed for local execution. Public weight links are not configured yet. No prediction is simulated when weights are unavailable.
+> The button opens your **local** server after `speedycell serve`. This release is designed for local execution. Six pretrained weights are available as public downloads. No prediction is simulated when weights are unavailable.
 
 SpeedyCell predicts class-independent nucleus centres, foreground classes, presence confidence and a spatial Gaussian. A single U-Net decoder serves detection and local classification. Choose ResNeXt-50 32×4d or ConvNeXt-B. No instance segmentation or semantic branch is required.
 
@@ -27,7 +27,7 @@ The repository provides the final ResNeXt-50 and ConvNeXt-B implementations, rep
 
 ## Quickstart
 
-Python 3.10–3.12 (3.10 validated); CPU works, CUDA is optional. FP32 is the verified reference mode. Create an isolated environment:
+Python 3.10–3.12 (3.10 and 3.12 validated); CPU works, CUDA is optional. FP32 is the verified reference mode. Create an isolated environment:
 
 ```bash
 git clone https://github.com/davidanglada/SpeedyCell.git
@@ -40,16 +40,17 @@ pip install -e .
 speedycell models
 ```
 
-Weights are not distributed in this repository. Supply a verified local checkpoint from the model registry:
+Weights are hosted on [Google Drive](https://drive.google.com/drive/folders/16RylWz-T4vOcq-tCqVl9-z8s-osnkCcM). Download a registered model; the command verifies its SHA256:
 
 ```bash
-speedycell infer patch.png --model bcdata-resnext-v1 --weights weights/bcdata.pt --output prediction.json
+speedycell download bcdata-resnext-v1 --cache weights
+speedycell infer patch.png --model bcdata-resnext-v1 --weights weights/bcdata-resnext-v1.pt --output prediction.json
 ```
 
 Create `local-weights.json` (paths relative to this file):
 
 ```json
-{"bcdata-resnext-v1": "weights/bcdata.pt"}
+{"bcdata-resnext-v1": "weights/bcdata-resnext-v1.pt"}
 ```
 
 ```bash

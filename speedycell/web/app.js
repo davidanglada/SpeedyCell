@@ -568,8 +568,18 @@ function download(name, data, type = 'application/json') {
         }));
     a.href = url;
     a.download = name;
+    a.textContent = `Download ${name}`;
+    a.style.display = 'block';
+    a.style.marginTop = '12px';
+    const previous = document.getElementById('downloadReady');
+    if (previous) {
+        URL.revokeObjectURL(previous.href);
+        previous.remove();
+    }
+    a.id = 'downloadReady';
+    const dialog = $('exportDialog');
+    (dialog.open ? dialog : document.body).appendChild(a);
     a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
 function session() {
@@ -834,6 +844,14 @@ $('session').onchange = async e => {
 $('export').onclick = () => $('exportDialog').showModal();
 $('closeExport').onclick = () => $('exportDialog').close();
 $('exportJSON').onclick = () => download('speedycell-points.json', pointsExport());
+$('copyJSON').onclick = async () => {
+    try {
+        await navigator.clipboard.writeText(JSON.stringify(pointsExport(), null, 2));
+        $('copyJSON').textContent = 'Copied';
+    } catch {
+        $('copyJSON').textContent = 'Copy unavailable — use Point JSON';
+    }
+};
 $('exportCSV').onclick = () => download('speedycell-points.csv', csv(), 'text/csv');
 $('exportCOCO').onclick = () => download('speedycell-coco-points.json', coco());
 window.addEventListener('keydown', e => {

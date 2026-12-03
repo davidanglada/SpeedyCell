@@ -4,13 +4,10 @@ Implemented and locally verified: both final single-head architectures, six audi
 
 This repository accompanies the SpeedyCell manuscript. It contains no manuscript history, original experiment folders, model binaries, standalone dataset images or private paths. Figure1 from the manuscript is reproduced in the README at the authors’ request. Local execution is the intended deployment. No public hosting, billing or remote upload service is required or enabled.
 
-Before sharing downloadable weights:
+## Public weights
 
-1. Confirm redistribution rights for each checkpoint and its training sources.
-2. Export a weights-only checkpoint with `speedycell convert-weights`.
-3. Set its direct public HTTPS/Google Drive URL and SHA256 in `speedycell/registry.json`.
-4. Check download and real-image parity for that exact distributed file.
+Six inference-only checkpoints are published on [Google Drive](https://drive.google.com/drive/folders/16RylWz-T4vOcq-tCqVl9-z8s-osnkCcM). The registry records their public URLs and SHA256 hashes. Every tensor was checked against its audited source checkpoint, and all six files were downloaded anonymously with the project CLI and verified again. No optimizer state is distributed.
 
-Both URL and public-file checksum are intentionally null today. The source checkpoint hashes allow the authors to test audited local weights. Other users can install and operate the editor manually, but cannot obtain inference from a missing model. No fabricated links or random-weight inference are used.
+The local application was installed in a fresh Python 3.12 environment on macOS and tested with the downloaded BCData ResNeXt weights. See the validation record for inference, editing and export checks. This is a local browser application; a hosted public inference service is not currently provided.
 
 The citation records software metadata and the confirmed manuscript title. Add final author-approved publication metadata when available; no DOI or acceptance is invented. Docker configuration is supplied but untested on the preparation host. See the validation record for executed checks and limits.

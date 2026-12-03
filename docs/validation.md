@@ -35,6 +35,16 @@ A text-only Claude review identified session validation and provenance issues; f
 
 ## Scope and limitations
 
-Real-image parity currently covers one image per dataset per encoder, not every pixel of every dataset. GPU, macOS, Windows and Docker execution have not been independently tested in this release. No claims of universal latency, memory use or equivalent full-image versus tiled inference are made. No fresh full training campaign was run; the portable trainer is a documented implementation with smoke-tested resume, not a bitwise historical replay. Ignored supervision requires a dataset adapter and is rejected rather than silently relabeled.
+Real-image parity currently covers one image per dataset per encoder, not every pixel of every dataset. GPU, Windows and Docker execution have not been independently tested in this release. No claims of universal latency, memory use or equivalent full-image versus tiled inference are made. No fresh full training campaign was run; the portable trainer is a documented implementation with smoke-tested resume, not a bitwise historical replay. Ignored supervision requires a dataset adapter and is rejected rather than silently relabeled.
 
 The public application screenshot shows the real empty editor. The README additionally reproduces the manuscript architecture figure, whose panels are explicitly illustrative. Actual inference screenshots are retained privately because the right to redistribute those image crops has not been established. The application does not require ground truth for review prioritization.
+
+## Public-download installation check — 2026-12-03
+
+A fresh anonymous clone and isolated Python 3.12 environment on macOS ARM64 installed successfully. All six published Drive files downloaded without authentication through `speedycell download` and matched their registered SHA256 hashes. Their state tensors were verified identical to the audited source files before publication.
+
+The local browser studio ran BCData ResNeXt using only the public downloaded weights and produced 126 nuclei on a real 640×640 BCData patch. Presence/class/position ranking and top-5/10/15 controls were exercised. An annotation was changed from class 2 to class 1, moved from (417.225, 372.607) to (420, 375), and marked reviewed. The exported point JSON contained all 126 points, the corrected values and the public model hash.
+
+JSON was retrieved through the explicit Copy JSON export control. The automation browser cannot retrieve blob downloads; direct file-download completion was therefore not independently verified in this run. The ordinary Point JSON/CSV/COCO download controls remain available, with an explicit retry link. This check used normal UI controls with CSP enforced. The hosted online inference service remains outside this local release.
+
+The current nine-test core suite passed on this clean macOS environment; JavaScript syntax validation also passed. All six downloaded models loaded with strict state-dict matching. The three uncertainty formulas were independently recomputed for all 126 predictions and matched exactly.

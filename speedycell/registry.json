@@ -23,8 +23,8 @@
     "integer_matching": false,
     "checkpoint_format": "speedycell-state-dict-v1",
     "legacy_format": "model-state-dict",
-    "url": null,
-    "sha256": null,
+    "url": "https://drive.usercontent.google.com/download?id=1HVshWZyAqCdp3vWrZ8kBGYoYo_16awa0&export=download&confirm=t",
+    "sha256": "f3840aaf80f21b44381c9e9ef9cfebb2cfb0c8610a4edbfa46251898c12a5596",
     "source_sha256": "e22250ee30ac7fd081d03f00d3cdd7c4f279b0cc83ac05a6e3a1914c43b01eb9",
     "normalization": {
       "mean": [
@@ -68,8 +68,8 @@
     "integer_matching": false,
     "checkpoint_format": "speedycell-state-dict-v1",
     "legacy_format": "model-state-dict",
-    "url": null,
-    "sha256": null,
+    "url": "https://drive.usercontent.google.com/download?id=1Mo6dHfVLjrc7khh_8qRNKEx1dHnAkJdD&export=download&confirm=t",
+    "sha256": "84fc015334ef82fa636f837168fd4958069378066984bdbca9af6172901b3d51",
     "source_sha256": "8b6a376398e94781a325f7c06a0463e2ff517dd670f07c573f607b13ab1d23a8",
     "normalization": {
       "mean": [
@@ -128,8 +128,8 @@
     "integer_matching": false,
     "checkpoint_format": "speedycell-state-dict-v1",
     "legacy_format": "model-state-dict",
-    "url": null,
-    "sha256": null,
+    "url": "https://drive.usercontent.google.com/download?id=1ZRmprcKy5z1dtDPk_8kiGB80LNXdTQDQ&export=download&confirm=t",
+    "sha256": "7945eaa297efc7d0bc3cf83957dbc3d01ad8f3270d0ad2540a8578f3d50f5d5f",
     "source_sha256": "5b4c97e00006541555d4817f2396b87b45b3d6adf8854307a48de22e7cba3940",
     "normalization": {
       "mean": [
@@ -188,8 +188,8 @@
     "integer_matching": false,
     "checkpoint_format": "speedycell-state-dict-v1",
     "legacy_format": "model-state-dict",
-    "url": null,
-    "sha256": null,
+    "url": "https://drive.usercontent.google.com/download?id=1KBNaL6UgmEpI2HEkKKMIAbti2virluvg&export=download&confirm=t",
+    "sha256": "8424ca8f63a94c034b46a21fbb0d78f5d5209b5c2ac6e51fba6f85b38e196d96",
     "source_sha256": "29a38d3c0c6966b7ef480f8dd8566eb12abcddd7a7949286f5786f9192d2cffa",
     "normalization": {
       "mean": [
@@ -243,8 +243,8 @@
     "integer_matching": true,
     "checkpoint_format": "speedycell-state-dict-v1",
     "legacy_format": "model-state-dict",
-    "url": null,
-    "sha256": null,
+    "url": "https://drive.usercontent.google.com/download?id=1a2obEFHdwOstrUGfGWYPmSz6GzU0lTWZ&export=download&confirm=t",
+    "sha256": "4811928c810184416f7d7a88a5b67eee059172b4e97a6403353c195ecbd1738d",
     "source_sha256": "ba5cb86218241f45656040e3c32139318914af561bba50639bfe9b8409b62402",
     "normalization": {
       "mean": [
@@ -298,8 +298,8 @@
     "integer_matching": true,
     "checkpoint_format": "speedycell-state-dict-v1",
     "legacy_format": "model-state-dict",
-    "url": null,
-    "sha256": null,
+    "url": "https://drive.usercontent.google.com/download?id=1hgzwIwGwPwOSgQC_tvyBv8ANb2407gKp&export=download&confirm=t",
+    "sha256": "441a6e5fcdd04559bbc556ad1afa6444c5d0c8b9b4704c7d353371572a704ce5",
     "source_sha256": "7e840567ba12a098d6fa8d8cbf99565a7f744c93812fb1e350d8353c2d81da08",
     "normalization": {
       "mean": [

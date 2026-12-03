@@ -19,3 +19,5 @@ Keyboard:A add,R mark reviewed,Delete remove,Ctrl/Cmd Z undo,Ctrl/Cmd Shift Z re
 After installation, run `python run_app.py --weights-config local-weights.json` from the repository. This is equivalent to `speedycell serve`. On Windows, activate the virtual environment with `.venv\Scripts\Activate.ps1`; on macOS/Linux use `source .venv/bin/activate`. On Apple Silicon macOS install with `python -m pip install -e .` using the platform's PyTorch wheels. The validated platform is Linux CPU. Visit http://127.0.0.1:8765 and keep the terminal open. Stop with Ctrl+C. Images stay on the computer running this process; inference requires no cloud API.
 
 Use Python3.10–3.12. Intel macOS is not a supported target for the pinned PyTorch2.7 build; do not silently downgrade dependencies and assume parity. Linux CPU is the verified platform.
+
+Point JSON also offers **Copy JSON** for browsers that restrict automatic downloads. Download controls leave an explicit download link so the export can be retried.
