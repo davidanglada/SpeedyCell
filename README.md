@@ -12,8 +12,6 @@ SpeedyCell predicts class-independent nucleus centres, foreground classes, prese
 
 ![Figure 1 — SpeedyCell architecture](docs/figure1.png)
 
-[Vector PDF](docs/figure1.pdf) · [Editable draw.io source](docs/figure1.drawio)
-
 **Figure 1.** A shared encoder and a single U-Net decoder support class-independent detection and local classification. Intermediate and final decoder features are fused at stride4 to predict nucleus presence, centre offsets and a Gaussian covariance. The classifier samples full-resolution features at each retained centre and predicts its foreground class. These outputs provide separate measures of uncertainty in presence, class and centre location.
 
 *Reproduced from the manuscript schematic. The displayed centres are GT-derived and the uncertainty panels are illustrative, not experimental predictions. Covariance describes centre dispersion, not nuclear boundaries. Localization uncertainty is the maximum directional standard deviation √(λmax(Σ)), consistent with the software.*
