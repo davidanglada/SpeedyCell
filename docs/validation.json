@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-03",
+  "platform": "Linux CPU Python3.10",
+  "unit_integration_tests": 11,
+  "real_checkpoint_parity": [
+    {
+      "model": "bcdata-resnext-v1",
+      "checkpoint_sha256": "e22250ee30ac7fd081d03f00d3cdd7c4f279b0cc83ac05a6e3a1914c43b01eb9",
+      "nuclei": 141,
+      "maximum_absolute_tensor_errors": {
+        "offset": 0.0,
+        "logit": 0.0,
+        "chol": 0.0,
+        "covariance": 0.0,
+        "local_features": 0.0
+      }
+    },
+    {
+      "model": "bcdata-convnext-v1",
+      "checkpoint_sha256": "8b6a376398e94781a325f7c06a0463e2ff517dd670f07c573f607b13ab1d23a8",
+      "nuclei": 137,
+      "maximum_absolute_tensor_errors": {
+        "offset": 0.0,
+        "logit": 0.0,
+        "chol": 0.0,
+        "covariance": 0.0,
+        "local_features": 0.0
+      }
+    },
+    {
+      "model": "pannuke-resnext-v1",
+      "checkpoint_sha256": "5b4c97e00006541555d4817f2396b87b45b3d6adf8854307a48de22e7cba3940",
+      "nuclei": 16,
+      "maximum_absolute_tensor_errors": {
+        "offset": 0.0,
+        "logit": 0.0,
+        "chol": 0.0,
+        "covariance": 0.0,
+        "local_features": 0.0
+      }
+    },
+    {
+      "model": "pannuke-convnext-v1",
+      "checkpoint_sha256": "29a38d3c0c6966b7ef480f8dd8566eb12abcddd7a7949286f5786f9192d2cffa",
+      "nuclei": 13,
+      "maximum_absolute_tensor_errors": {
+        "offset": 0.0,
+        "logit": 0.0,
+        "chol": 0.0,
+        "covariance": 0.0,
+        "local_features": 0.0
+      }
+    },
+    {
+      "model": "patherea-resnext-v1",
+      "checkpoint_sha256": "ba5cb86218241f45656040e3c32139318914af561bba50639bfe9b8409b62402",
+      "nuclei": 15,
+      "maximum_absolute_tensor_errors": {
+        "offset": 0.0,
+        "logit": 0.0,
+        "chol": 0.0,
+        "covariance": 0.0,
+        "local_features": 0.0
+      }
+    },
+    {
+      "model": "patherea-convnext-v1",
+      "checkpoint_sha256": "7e840567ba12a098d6fa8d8cbf99565a7f744c93812fb1e350d8353c2d81da08",
+      "nuclei": 15,
+      "maximum_absolute_tensor_errors": {
+        "offset": 0.0,
+        "logit": 0.0,
+        "chol": 0.0,
+        "covariance": 0.0,
+        "local_features": 0.0
+      }
+    }
+  ],
+  "clean_environment_six_model_parity": true,
+  "real_browser_datasets": [
+    "BCData",
+    "PanNuke",
+    "Patherea Breast P1"
+  ],
+  "product_CSP_tested": true,
+  "installed_wheel_real_inference_parity": true,
+  "full_training_reproduction": false,
+  "public_weights_links_configured": false,
+  "hosted_service": false
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpeedyCell · Review studio</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="/" aria-label="SpeedyCell home">
+<span class="brandmark">◉</span> SpeedyCell <small>REVIEW STUDIO</small>
+</a>
+<span id="connection" role="status">Connecting…</span>
+<button id="save">Save session</button>
+<button id="open">Open session</button>
+<input id="session" type="file" accept=".json" hidden>
+<button id="export" class="primary">Export annotations ↗</button>
+</header>
+<div class="workspace">
+<aside class="library">
+<div class="eyebrow">YOUR WORKSPACE</div>
+<h2>Images <span id="imageCount">0</span>
+</h2>
+<label class="drop" id="drop">＋<strong>Add images</strong>
+<small>Drop PNG, JPEG or WebP<br>Original resolution · up to 4096 px</small>
+<input id="files" type="file" multiple accept="image/png,image/jpeg,image/webp">
+</label>
+<div id="imageList">
+</div>
+<div class="model-panel">
+<div class="eyebrow">INFERENCE</div>
+<label for="model">Model</label>
+<select id="model">
+</select>
+<p id="modelInfo" class="hint">
+</p>
+<label for="threshold">Next inference threshold <output id="thresholdValue">0.50</output>
+</label>
+<input id="threshold" type="range" min="0" max="1" step="0.01" value="0.5">
+<button id="infer" class="primary wide">Run inference</button>
+<button id="cancel" class="wide" hidden>Cancel inference</button>
+<progress id="progress" max="1" value="0" hidden>
+</progress>
+<div class="hint" id="privacy">Images are processed by the connected server. Sessions are saved by you; there is no image database.</div>
+<details>
+<summary>Server access</summary>
+<label>Access token<input id="access" type="password" autocomplete="off">
+</label>
+<button id="connect">Connect</button>
+</details>
+</div>
+</aside>
+<main>
+<div class="image-heading">
+<div>
+<div class="eyebrow">NUCLEI VERIFICATION</div>
+<h1 id="imageTitle">A closer look. A clearer annotation.</h1>
+<p id="imageMeta">Load an image to begin. Model confidence guides review; it does not determine correctness.</p>
+</div>
+<div class="stats">
+<b id="count">0</b>
+<small>NUCLEI</small>
+<b id="reviewed">0</b>
+<small>REVIEWED</small>
+</div>
+</div>
+<div class="toolbar">
+<button id="fit">Fit</button>
+<button id="zoomOut" aria-label="Zoom out">−</button>
+<button id="zoomIn" aria-label="Zoom in">＋</button>
+<span class="divider">
+</span>
+<button id="add" aria-pressed="false">＋ Add nucleus</button>
+<button id="undo" title="Ctrl/Cmd Z">↶ Undo</button>
+<button id="redo" title="Ctrl/Cmd Shift Z">↷ Redo</button>
+<label>
+<input id="originalOverlay" type="checkbox">Original</label>
+<label>
+<input id="overlay" type="checkbox" checked>Annotations</label>
+<label>
+<input id="ellipses" type="checkbox">Covariance</label>
+</div>
+<div id="viewport" tabindex="0" aria-label="Image editor. Scroll to zoom, drag empty image to pan, drag a nucleus to move it.">
+<canvas id="canvas">
+</canvas>
+<div id="empty">
+<div class="empty-symbol">◎</div>
+<h2>Your image is the starting point</h2>
+<p>Upload a patch, choose a model, then inspect and refine its predictions.</p>
+<span>No synthetic predictions. No automatic annotation claims.</span>
+</div>
+</div>
+<div id="legend">
+</div>
+<div id="message" role="status" aria-live="polite">Ready when you are.</div>
+<footer>Drag background to pan · Wheel to zoom · Drag nucleus to move · A add · R reviewed · Delete remove · Ctrl Z undo</footer>
+</main>
+<aside class="review">
+<div class="eyebrow">GUIDED REVIEW</div>
+<h2>Focus your attention</h2>
+<p class="hint">Rank predicted nuclei by uncertainty. These are review candidates, not confirmed errors.</p>
+<div class="tabs" role="group" aria-label="Review score">
+<button data-score="detection" class="active">Presence</button>
+<button data-score="classification">Class</button>
+<button data-score="localization">Position</button>
+</div>
+<div class="budget">
+<label>Review count<select id="top">
+<option>5</option>
+<option>10</option>
+<option>15</option>
+<option>20</option>
+<option value="custom">Custom</option>
+<option value="threshold">Score threshold</option>
+</select>
+</label>
+<input id="custom" type="number" min="1" max="100000" value="25" aria-label="Custom count" hidden>
+<input id="scoreThreshold" type="number" min="0" step="0.01" value="0.5" aria-label="Uncertainty threshold" hidden>
+</div>
+<p id="scoreInfo" class="hint">1 − presence probability · higher first</p>
+<div id="queue" aria-label="Ranked nuclei">
+</div>
+<div id="candidate">
+<div class="candidate-empty">Select a nucleus to inspect its evidence.</div>
+</div>
+<details class="newclass">
+<summary>Add an annotation class</summary>
+<input id="className" placeholder="Class name" maxlength="60" aria-label="New class name">
+<button id="newClass">Add class</button>
+<p class="hint">New classes are manual annotations. The model cannot predict them.</p>
+</details>
+</aside>
+</div>
+<dialog id="exportDialog">
+<h2>Export your work</h2>
+<p>All non-deleted annotations, including those not yet reviewed. Original predictions remain in the session.</p>
+<button id="exportJSON">Point JSON</button>
+<button id="exportCSV">CSV</button>
+<button id="exportCOCO">COCO keypoints</button>
+<button id="closeExport">Close</button>
+</dialog>
+<script src="/app.js">
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__
+*.pt
+*.pth
+data
+weights
+outputs
+local-weights.json

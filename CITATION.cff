@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this software when using SpeedyCell. Publication metadata will be added after confirmation."
+title: "SpeedyCell"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Anglada-Rotger
+    given-names: David
+    orcid: "https://orcid.org/0009-0009-9792-5889"
+abstract: "Efficient point-based nucleus detection and classification with per-nucleus uncertainty and an annotation editor."
+license: MIT
+repository-code: "https://github.com/davidanglada/SpeedyCell"

@@ -1,0 +1,4 @@
+{
+  "bcdata-resnext-v1": "weights/bcdata-resnext.pt",
+  "pannuke-convnext-v1": "weights/pannuke-convnext.pt"
+}

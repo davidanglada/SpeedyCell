@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "speedycell"
+version = "0.1.0"
+description = "Efficient nuclei detection, classification and uncertainty-guided annotation"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = ["torch==2.7.1", "torchvision==0.22.1", "numpy==1.26.4", "Pillow==11.2.1", "scipy==1.15.3", "scikit-learn==1.6.1", "scikit-image==0.25.2", "matplotlib==3.10.3", "pandas==2.2.3"]
+[project.urls]
+Repository = "https://github.com/davidanglada/SpeedyCell"
+Issues = "https://github.com/davidanglada/SpeedyCell/issues"
+[project.optional-dependencies]
+test = ["pytest==8.3.5", "playwright==1.51.0"]
+[project.scripts]
+speedycell = "speedycell.cli:main"
+[tool.setuptools]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/*.txt"]
+[tool.setuptools.package-data]
+speedycell = ["registry.json", "web/*.html", "web/*.css", "web/*.js"]
+[tool.setuptools.packages.find]
+include = ["speedycell*"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

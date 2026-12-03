@@ -1,0 +1,322 @@
+{
+  "bcdata-resnext-v1": {
+    "encoder": "resnext50_32x4d",
+    "dataset": "bcdata",
+    "stain": "Ki67 IHC",
+    "head_layout": "named",
+    "classes": [
+      {
+        "id": 1,
+        "name": "positive",
+        "color": "#d55e00"
+      },
+      {
+        "id": 2,
+        "name": "negative",
+        "color": "#0072b2"
+      }
+    ],
+    "size": 640,
+    "threshold": 0.5,
+    "nms_radius": 8,
+    "matching_radius": 12,
+    "integer_matching": false,
+    "checkpoint_format": "speedycell-state-dict-v1",
+    "legacy_format": "model-state-dict",
+    "url": null,
+    "sha256": null,
+    "source_sha256": "e22250ee30ac7fd081d03f00d3cdd7c4f279b0cc83ac05a6e3a1914c43b01eb9",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "mpp": null,
+    "fold": "official-0",
+    "seed": 17,
+    "pretraining": "ImageNet-1k",
+    "coordinate_convention": "4*(anchor+offset)-0.5; xy; clipped to patch; no image resize"
+  },
+  "bcdata-convnext-v1": {
+    "encoder": "convnext_base",
+    "dataset": "bcdata",
+    "stain": "Ki67 IHC",
+    "head_layout": "named",
+    "classes": [
+      {
+        "id": 1,
+        "name": "positive",
+        "color": "#d55e00"
+      },
+      {
+        "id": 2,
+        "name": "negative",
+        "color": "#0072b2"
+      }
+    ],
+    "size": 640,
+    "threshold": 0.5,
+    "nms_radius": 8,
+    "matching_radius": 12,
+    "integer_matching": false,
+    "checkpoint_format": "speedycell-state-dict-v1",
+    "legacy_format": "model-state-dict",
+    "url": null,
+    "sha256": null,
+    "source_sha256": "8b6a376398e94781a325f7c06a0463e2ff517dd670f07c573f607b13ab1d23a8",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "mpp": null,
+    "fold": "official-0",
+    "seed": 17,
+    "pretraining": "ImageNet-1k",
+    "coordinate_convention": "4*(anchor+offset)-0.5; xy; clipped to patch; no image resize"
+  },
+  "pannuke-resnext-v1": {
+    "encoder": "resnext50_32x4d",
+    "dataset": "pannuke",
+    "stain": "H&E",
+    "head_layout": "sequential",
+    "classes": [
+      {
+        "id": 1,
+        "name": "neoplastic",
+        "color": "#d55e00"
+      },
+      {
+        "id": 2,
+        "name": "inflammatory",
+        "color": "#0072b2"
+      },
+      {
+        "id": 3,
+        "name": "connective",
+        "color": "#009e73"
+      },
+      {
+        "id": 4,
+        "name": "necrotic",
+        "color": "#cc79a7"
+      },
+      {
+        "id": 5,
+        "name": "epithelial",
+        "color": "#e69f00"
+      }
+    ],
+    "size": 256,
+    "threshold": 0.5,
+    "nms_radius": 8,
+    "matching_radius": 12,
+    "integer_matching": false,
+    "checkpoint_format": "speedycell-state-dict-v1",
+    "legacy_format": "model-state-dict",
+    "url": null,
+    "sha256": null,
+    "source_sha256": "5b4c97e00006541555d4817f2396b87b45b3d6adf8854307a48de22e7cba3940",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "mpp": null,
+    "fold": "train1-val2-test3",
+    "seed": 17,
+    "pretraining": "ImageNet-1k",
+    "coordinate_convention": "4*(anchor+offset)-0.5; xy; clipped to patch; no image resize"
+  },
+  "pannuke-convnext-v1": {
+    "encoder": "convnext_base",
+    "dataset": "pannuke",
+    "stain": "H&E",
+    "head_layout": "sequential",
+    "classes": [
+      {
+        "id": 1,
+        "name": "neoplastic",
+        "color": "#d55e00"
+      },
+      {
+        "id": 2,
+        "name": "inflammatory",
+        "color": "#0072b2"
+      },
+      {
+        "id": 3,
+        "name": "connective",
+        "color": "#009e73"
+      },
+      {
+        "id": 4,
+        "name": "necrotic",
+        "color": "#cc79a7"
+      },
+      {
+        "id": 5,
+        "name": "epithelial",
+        "color": "#e69f00"
+      }
+    ],
+    "size": 256,
+    "threshold": 0.5,
+    "nms_radius": 8,
+    "matching_radius": 12,
+    "integer_matching": false,
+    "checkpoint_format": "speedycell-state-dict-v1",
+    "legacy_format": "model-state-dict",
+    "url": null,
+    "sha256": null,
+    "source_sha256": "29a38d3c0c6966b7ef480f8dd8566eb12abcddd7a7949286f5786f9192d2cffa",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "mpp": null,
+    "fold": "train1-val2-test3",
+    "seed": 17,
+    "pretraining": "ImageNet-1k",
+    "coordinate_convention": "4*(anchor+offset)-0.5; xy; clipped to patch; no image resize"
+  },
+  "patherea-resnext-v1": {
+    "encoder": "resnext50_32x4d",
+    "dataset": "patherea",
+    "stain": "Ki67 IHC",
+    "head_layout": "named",
+    "classes": [
+      {
+        "id": 1,
+        "name": "tumor positive",
+        "color": "#d55e00"
+      },
+      {
+        "id": 2,
+        "name": "tumor negative",
+        "color": "#0072b2"
+      },
+      {
+        "id": 4,
+        "name": "other positive",
+        "color": "#009e73"
+      },
+      {
+        "id": 5,
+        "name": "other negative",
+        "color": "#cc79a7"
+      }
+    ],
+    "size": 224,
+    "threshold": 0.5,
+    "nms_radius": 8,
+    "matching_radius": 16,
+    "integer_matching": true,
+    "checkpoint_format": "speedycell-state-dict-v1",
+    "legacy_format": "model-state-dict",
+    "url": null,
+    "sha256": null,
+    "source_sha256": "ba5cb86218241f45656040e3c32139318914af561bba50639bfe9b8409b62402",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "mpp": null,
+    "fold": "official-0",
+    "seed": 17,
+    "pretraining": "ImageNet-1k",
+    "coordinate_convention": "4*(anchor+offset)-0.5; xy; clipped to patch; no image resize"
+  },
+  "patherea-convnext-v1": {
+    "encoder": "convnext_base",
+    "dataset": "patherea",
+    "stain": "Ki67 IHC",
+    "head_layout": "named",
+    "classes": [
+      {
+        "id": 1,
+        "name": "tumor positive",
+        "color": "#d55e00"
+      },
+      {
+        "id": 2,
+        "name": "tumor negative",
+        "color": "#0072b2"
+      },
+      {
+        "id": 4,
+        "name": "other positive",
+        "color": "#009e73"
+      },
+      {
+        "id": 5,
+        "name": "other negative",
+        "color": "#cc79a7"
+      }
+    ],
+    "size": 224,
+    "threshold": 0.5,
+    "nms_radius": 8,
+    "matching_radius": 16,
+    "integer_matching": true,
+    "checkpoint_format": "speedycell-state-dict-v1",
+    "legacy_format": "model-state-dict",
+    "url": null,
+    "sha256": null,
+    "source_sha256": "7e840567ba12a098d6fa8d8cbf99565a7f744c93812fb1e350d8353c2d81da08",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "mpp": null,
+    "fold": "official-0",
+    "seed": 17,
+    "pretraining": "ImageNet-1k",
+    "coordinate_convention": "4*(anchor+offset)-0.5; xy; clipped to patch; no image resize"
+  }
+}
