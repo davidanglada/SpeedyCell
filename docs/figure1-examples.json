@@ -1,0 +1,78 @@
+{
+  "model": "pannuke-resnext-v1",
+  "model_sha256": "7945eaa297efc7d0bc3cf83957dbc3d01ad8f3270d0ad2540a8578f3d50f5d5f",
+  "image_sha256": "63ff5a24eecb61b2bb98ac47198741377dfcbaf0757f4b31511785c26102f9d7",
+  "crop_xyxy": [
+    55,
+    0,
+    255,
+    120
+  ],
+  "threshold": 0.5,
+  "nms_radius": 8,
+  "cases": {
+    "A": {
+      "id": 33,
+      "x": 84.63059681653976,
+      "y": 42.53754508495331,
+      "category_id": 5,
+      "score": 0.971687912940979,
+      "probabilities": [
+        0.009442740119993687,
+        0.28437671065330505,
+        0.05176759138703346,
+        0.009592736139893532,
+        0.6448202133178711
+      ],
+      "uncertainty": {
+        "detection": 0.028312087059020996,
+        "classification": 0.5482739906044409,
+        "localization": 0.9555604088003297
+      },
+      "covariance_pixel2": [
+        [
+          0.8287293314933777,
+          -0.17343254387378693
+        ],
+        [
+          -0.17343254387378693,
+          0.5565691590309143
+        ]
+      ]
+    },
+    "B": {
+      "id": 74,
+      "x": 229.48399181850255,
+      "y": 40.97104448080063,
+      "category_id": 5,
+      "score": 0.8430697321891785,
+      "probabilities": [
+        0.0031101407948881388,
+        0.006307716015726328,
+        0.0009821905987337232,
+        6.55033509247005e-05,
+        0.9895344376564026
+      ],
+      "uncertainty": {
+        "detection": 0.15693026781082153,
+        "classification": 0.04209786301854933,
+        "localization": 2.972295928563162
+      },
+      "covariance_pixel2": [
+        [
+          2.9157230854034424,
+          -1.5369328260421753
+        ],
+        [
+          -1.5369328260421753,
+          8.435449600219727
+        ]
+      ]
+    }
+  },
+  "retained": 86,
+  "displayed": 33,
+  "note": "Fresh CPU FP32 inference with the public checkpoint. All panels use identical predictions and identical crop. Marker size is a display glyph, not covariance.",
+  "dataset": "PanNuke",
+  "figure": "Figure 1, same cropped region in all four prediction panels"
+}

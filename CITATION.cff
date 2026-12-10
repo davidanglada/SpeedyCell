@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this software when using SpeedyCell. Publication metadata will be added after confirmation."
-title: "SpeedyCell"
+title: "SpeedyCell: Efficient Cell Quantification with Gaussian Localization and Task-Specific Uncertainty"
 type: software
 version: 0.1.0
 authors:

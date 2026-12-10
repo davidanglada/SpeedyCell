@@ -37,7 +37,7 @@ A text-only Claude review identified session validation and provenance issues; f
 
 Real-image parity currently covers one image per dataset per encoder, not every pixel of every dataset. GPU, Windows and Docker execution have not been independently tested in this release. No claims of universal latency, memory use or equivalent full-image versus tiled inference are made. No fresh full training campaign was run; the portable trainer is a documented implementation with smoke-tested resume, not a bitwise historical replay. Ignored supervision requires a dataset adapter and is rejected rather than silently relabeled.
 
-The public application screenshot shows the real empty editor. The README additionally reproduces the manuscript architecture figure, whose panels are explicitly illustrative. Actual inference screenshots are retained privately because the right to redistribute those image crops has not been established. The application does not require ground truth for review prioritization.
+The public application screenshot shows the real empty editor. The README architecture figure now includes real predictions from the public PanNuke ResNeXt checkpoint, matching the manuscript’s A/B examples; the recorded probabilities and covariance reproduce all three displayed uncertainties. The application does not require ground truth for review prioritization.
 
 ## Public-download installation check — 2026-12-03
 
@@ -48,3 +48,10 @@ The local browser studio ran BCData ResNeXt using only the public downloaded wei
 JSON was retrieved through the explicit Copy JSON export control. The automation browser cannot retrieve blob downloads; direct file-download completion was therefore not independently verified in this run. The ordinary Point JSON/CSV/COCO download controls remain available, with an explicit retry link. This check used normal UI controls with CSP enforced. The hosted online inference service remains outside this local release.
 
 The current nine-test core suite passed on this clean macOS environment; JavaScript syntax validation also passed. All six downloaded models loaded with strict state-dict matching. The three uncertainty formulas were independently recomputed for all 126 predictions and matched exactly.
+
+
+## Repository refresh — 10 December 2026
+
+The manuscript title and architecture figure were synchronized with the approved revision. Figure A/B values were checked against the public checkpoint's recorded probabilities and pixel-space covariance; `figure1-examples.json` records the model hash and outputs without private filesystem paths. The old editable schematic was removed because it no longer matched the current figure.
+
+On the current source checkout, Python 3.12 passed all 11 tests (dependency deprecation warnings only). All six cached public weight files matched their registry SHA256 hashes. A fresh CPU inference on the BCData validation image returned 126 nuclei, each with detection, classification and localization uncertainty. This refresh reused the previously downloaded public weights; it did not repeat the browser editing/export test or download all weights again.

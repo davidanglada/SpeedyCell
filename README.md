@@ -1,20 +1,20 @@
 # SpeedyCell
 
-**Companion software for _SpeedyCell: Efficient Point-Based Nucleus Detection and Classification with Instance-Level Uncertainty_.**
+**Companion software for _SpeedyCell: Efficient Cell Quantification with Gaussian Localization and Task-Specific Uncertainty_.**
 
 [**Launch app →**](http://127.0.0.1:8765) · [Run locally](#quickstart) · [Evaluation](docs/evaluation.md) · [Model cards](docs/models.md) · [Deployment](docs/deployment.md)
 
 > The button opens your **local** server after `speedycell serve`. This release is designed for local execution. Six pretrained weights are available as public downloads. No prediction is simulated when weights are unavailable.
 
-SpeedyCell predicts class-independent nucleus centres, foreground classes, presence confidence and a spatial Gaussian. A single U-Net decoder serves detection and local classification. Choose ResNeXt-50 32×4d or ConvNeXt-B. No instance segmentation or semantic branch is required.
+SpeedyCell quantifies cells by predicting their nuclear centres and classes, together with presence confidence and a spatial Gaussian. A single U-Net decoder serves detection and local classification. Choose ResNeXt-50 32×4d or ConvNeXt-B. No instance segmentation or semantic branch is required.
 
 ## Method overview
 
 ![Figure 1 — SpeedyCell architecture](docs/figure1.png)
 
-**Figure 1.** A shared encoder and a single U-Net decoder support class-independent detection and local classification. Intermediate and final decoder features are fused at stride4 to predict nucleus presence, centre offsets and a Gaussian covariance. The classifier samples full-resolution features at each retained centre and predicts its foreground class. These outputs provide separate measures of uncertainty in presence, class and centre location.
+**Figure 1.** (1) Shared feature extraction, (2) detection and Gaussian localization, (3) classification at predicted centres, and (4) predictions and uncertainty maps for the outlined input region. A and B identify the same nuclei across panels: A has greater class uncertainty, whereas B has greater localization uncertainty despite low detection and class uncertainty.
 
-*Reproduced from the manuscript schematic. The displayed centres are GT-derived and the uncertainty panels are illustrative, not experimental predictions. Covariance describes centre dispersion, not nuclear boundaries. Localization uncertainty is the maximum directional standard deviation √(λmax(Σ)), consistent with the software.*
+The example maps are real predictions from the public PanNuke ResNeXt checkpoint. Localization uncertainty is the maximum directional standard deviation, √(λmax(Σ)), in pixels. [Figure PDF](docs/figure1.pdf) · [Example provenance](docs/figure1-examples.json).
 
 The repository provides the final ResNeXt-50 and ConvNeXt-B implementations, reproducible inference/evaluation tools, and a local review application. It contains no manuscript development history or discarded architecture variants.
 
@@ -74,9 +74,9 @@ Predictions are immutable records; annotations are separate editable records. Ma
 
 | Task | Score | Interpretation |
 |---|---|---|
-| Presence | `1 − p` | Complement of correspondence confidence |
-| Class | `−Σ q log(q) / log(C)` | Entropy over foreground classes |
-| Position | `sqrt(lambda_max(Sigma))` | Maximum directional standard deviation, in original image pixels |
+| Detection / presence (`detection`) | `1 − p` | Complement of correspondence confidence |
+| Classification (`classification`) | `−Σ q log(q) / log(C)` | Entropy over foreground classes |
+| Localization / position (`localization`) | `sqrt(lambda_max(Sigma))` | Maximum directional standard deviation, in original image pixels |
 
 All interfaces use `speedycell/uncertainty.py`. Covariance is converted from grid units to pixel² by multiplying by16. Ellipses show centre covariance, not nuclear contours or calibrated confidence regions. There is no combined uncertainty score.
 
@@ -95,7 +95,7 @@ speedycell train training.json
 
 [Training manifest and recipe](docs/training.md) · [Evaluation schemas, populations and matching](docs/evaluation.md).
 
-The portable training entry point preserves the final losses and target convention, but is not claimed to reproduce historical runs bit-for-bit. Dataset adapters must supply the original points, classes, splits and ignored supervision explicitly; no annotations are synthesized. Full checkpoints and datasets remain external.
+The portable training entry point preserves the final losses and target convention, but is not claimed to reproduce historical runs bit-for-bit. Dataset adapters must supply the original points, classes, splits and ignored supervision explicitly; no annotations are synthesized. Six inference-only checkpoints are public; training checkpoints with optimizer state and datasets are not included in this repository.
 
 ## Tests
 
@@ -108,4 +108,4 @@ The release validation record distinguishes controlled unit tests from real chec
 
 ## Citation and use
 
-Use `CITATION.cff` for the software. The manuscript is titled **SpeedyCell: Efficient Point-Based Nucleus Detection and Classification with Instance-Level Uncertainty**; no publication DOI or acceptance is claimed here. Research software, not a diagnostic device.
+Use `CITATION.cff` for the software. The manuscript is titled **SpeedyCell: Efficient Cell Quantification with Gaussian Localization and Task-Specific Uncertainty**; no publication DOI or acceptance is claimed here. Research software, not a diagnostic device.

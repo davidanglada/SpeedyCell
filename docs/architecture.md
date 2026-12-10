@@ -14,7 +14,7 @@ For zero-based candidate grid index(j,i), anchor=(j+0.5,i+0.5):
 
 `Sigma_pixel2 = 16 * L L^T`
 
-Coordinates are x,y. Local classifier samples before any integer evaluation conversion. Patherea evaluation uses integer-truncated coordinates for matching; exported annotation coordinates remain floating. Residuals are explicitly calculated from exported floating centres. There is no global translation correction.
+Coordinates are x,y. Local classifier samples before any integer evaluation conversion. Patherea evaluation integer-truncates predicted coordinates for matching; GT coordinates are used as supplied; exported annotation coordinates remain floating. Residuals are explicitly calculated from exported floating centres. There is no global translation correction.
 
 NMS: stable descending correspondence order; suppress a later candidate if Euclidean distance is strictly less than8 pixels; equality survives. Class independent. Ties retain original candidate order. Threshold uses>=. Tiling uses native-size patches,32px overlap, reflection padding only outside input, removal of detections in padding, translation to original coordinates, then the same global NMS. Translation does not alter covariance. For external resize, covariance must transform as AΣAᵀ; `uncertainty.transform` provides this operation. Tiling is a deployment utility, not a claim of equivalence to a full-image forward pass at patch boundaries.
 

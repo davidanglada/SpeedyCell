@@ -2,7 +2,7 @@
 
 Implemented and locally verified: both final single-head architectures, six audited model configurations, real PyTorch inference, point postprocessing, shared uncertainty, local annotation studio, portable training/resume, evaluation, source packaging, tests and CI configuration.
 
-This repository accompanies the SpeedyCell manuscript. It contains no manuscript history, original experiment folders, model binaries, standalone dataset images or private paths. Figure1 from the manuscript is reproduced in the README at the authors’ request. Local execution is the intended deployment. No public hosting, billing or remote upload service is required or enabled.
+This repository accompanies the SpeedyCell manuscript. It contains no manuscript history, original experiment folders, model binaries, standalone dataset images or private paths. The current manuscript architecture figure, including real PanNuke predictions and A/B uncertainty examples, is reproduced in the README. Local execution is the intended deployment. No public hosting, billing or remote upload service is required or enabled.
 
 ## Public weights
 
